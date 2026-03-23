@@ -31,10 +31,17 @@ export default function BlurredPreview() {
               <span className="text-[13px] text-green-500">+31.8K</span>
             </div>
           </div>
-          <svg width="100%" viewBox="0 0 200 80" style={{ display: "block" }}>
-            <polyline points="0,60 30,55 60,40 90,35 120,30 150,45 180,50 200,55" fill="none" stroke="#0080FF" strokeWidth="2" />
-            <polyline points="0,60 30,55 60,40 90,35 120,30 150,45 180,50 200,55 200,80 0,80" fill="#0080FF" opacity="0.1" />
-          </svg>
+          <div className="w-full h-[140px]">
+            <svg
+              className="h-full w-full"
+              viewBox="0 0 200 80"
+              preserveAspectRatio="xMidYMid meet"
+              style={{ display: "block" }}
+            >
+              <polyline points="0,60 30,55 60,40 90,35 120,30 150,45 180,50 200,55" fill="none" stroke="#0080FF" strokeWidth="2" />
+              <polyline points="0,60 30,55 60,40 90,35 120,30 150,45 180,50 200,55 200,80 0,80" fill="#0080FF" opacity="0.1" />
+            </svg>
+          </div>
         </div>
 
         <div className="flex-1 flex flex-col gap-3 sm:gap-0 sm:justify-between pt-4 sm:pt-0 sm:pl-4">
@@ -56,19 +63,52 @@ export default function BlurredPreview() {
         </div>
       </div>
 
-      <div className="mt-5 pt-3 border-t border-border">
-        <p className="text-[16px] font-medium text-foreground mb-3">AI Citations</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4">
-          {MOCK_CITATIONS.map((item) => (
-            <div key={item.name} className="flex flex-col gap-0.5">
-              <div className="flex items-center gap-1.5 mb-1">
-                <span className="text-[13px]" style={{ color: item.color }}>✦</span>
-                <span className="text-[12px] text-secondary font-medium">{item.name}</span>
-              </div>
-              <span className="text-[20px] font-bold text-primary">{item.count}</span>
-              <span className="text-[11px] text-muted">{item.pages} pages</span>
-            </div>
-          ))}
+      <div className="mt-5">
+        <div className="flex items-center gap-1 pb-3 mb-4 border-b border-border">
+          <h3 className="text-[16px] font-medium text-foreground">AI Citations</h3>
+        </div>
+
+        <div className="relative rounded-lg border border-border p-4 overflow-hidden">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-6 gap-x-0">
+            {MOCK_CITATIONS.map((item, index) => {
+              const mobileFirst = index % 2 === 0;
+              const desktopFirst = index % 3 === 0;
+              return (
+                <div
+                  key={item.name}
+                  className={[
+                    "flex flex-col gap-1",
+                    !mobileFirst ? "border-l border-border pl-5" : "pr-2",
+                    desktopFirst
+                      ? "sm:border-l-0 sm:pl-0 sm:pr-2"
+                      : "sm:border-l sm:border-border sm:pl-5 sm:pr-0",
+                  ].join(" ")}
+                >
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <span className="text-[13px]" style={{ color: item.color }}>
+                      ✦
+                    </span>
+                    <span className="text-[12px] text-secondary font-medium">{item.name}</span>
+                  </div>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-[28px] sm:text-[32px] font-bold text-primary leading-none">{item.count}</span>
+                    {item.change !== null && (
+                      <span
+                        className={`text-[12px] font-medium ${item.change > 0 ? "text-green-500" : "text-orange-400"}`}
+                      >
+                        {item.change > 0 ? "+" : ""}
+                        {item.change}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1 text-[12px]">
+                    <span className="font-semibold text-primary">{item.pages}</span>
+                    <span className="text-secondary">pages</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

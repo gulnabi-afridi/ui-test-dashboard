@@ -1,14 +1,13 @@
 export const TAB_BASE =
   "group shrink-0 relative h-full overflow-visible rounded-none rounded-t-[20px] py-2 border px-3 flex items-center cursor-pointer transition-colors";
 
-export const TAB_INACTIVE =
-  "border-transparent border-b-border text-secondary hover:text-foreground";
+export const TAB_INACTIVE = "border-transparent border-b-border text-secondary hover:text-foreground";
 
 export const TAB_ACTIVE =
   "bg-white border-border border-b-transparent z-10 text-foreground before:content-[''] before:absolute before:-bottom-px before:border-b before:border-r before:border-border before:shadow-[5px_5px_0_0_#ffffff] after:content-[''] after:absolute after:-bottom-px after:border-b after:border-l after:border-border after:shadow-[-5px_5px_0_0_#ffffff]";
 
 export const TAB_ACTIVE_FIRST =
-  "before:-left-[12.16%] before:size-3 before:rounded-br-[10px] after:-right-5 after:size-5 after:rounded-bl-[15px]";
+  "sm:before:-left-[9.80%] before:-left-[10.3%] before:size-5 before:rounded-br-[15px] after:-right-5 after:size-5    after:rounded-bl-[15px]";
 
 export const TAB_ACTIVE_OTHER =
   "before:-left-4 before:size-4 before:rounded-br-[15px] after:-right-5 after:size-5 after:rounded-bl-[15px]";
